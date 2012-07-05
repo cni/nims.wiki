@@ -1,0 +1,1 @@
+NIMS is currently under very active development and thus is not stable enough for routine use. However, core parts of NIMS have been in use at the CNI for some time as part of an older version ("NIMS lite"). So once the new front-end and job processor queue components have stabilized some, we'll be ready for real-world deployment and testing. Stay tuned!
