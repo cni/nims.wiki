@@ -3,3 +3,9 @@ NIMS is currently under very active development and thus is not stable enough fo
 In the mean time, enjoy a few screen shots:
 
 [[media/nims_ss1.png|alt=Screen shot of the NIMS browse page.]]
+
+[[media/nims_ss2.png|alt=Screen shot of the NIMS group management page.]]
+
+[[media/nims_ss3.png|alt=Screen shot of the NIMS access management page.]]
+
+[[media/nims_ss4.png|alt=Screen shot of the NIMS search page.]]
