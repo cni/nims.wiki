@@ -1,0 +1,37 @@
+## Manipulating the DB by hand
+First, get into a paster shell:
+
+    . ~/tg2/bin/activate
+    paster shell production.ini
+
+In the shell, start with a couple of imports:
+
+    from nimsgears.model import *
+    import transaction
+
+if things get weird, try:
+
+    transaction.abort()
+
+To rerun a job:
+
+    Job.query.join(Epoch).filter(Epoch.id==6059).first().needs_rerun=True
+    transaction.commit()
+
+To create a user:
+
+    u = model.User.by_uid(uid=u'newuserID', create=True)
+    Group.query.filter_by(gid=u'users').first().users.append(u)
+    transaction.commit()
+
+## Re-reaping files
+To have files re-reaped, the easiest thing to do is to:
+* stop the reaper:
+  1. ssh into reaper
+  2. attach to the screen session (`screen -ARD reaper`)
+  3. find the reaper session, and do ctrl-c.
+* edit nims/nimsproc/.cnimr_pfiles.datetime (for pfiles) and/or nims/nimsproc/.cnimr.datetime (for dicoms) and reset the timestamp. Anything later than this time will be re-reaped.
+
+Note that if you do this too far back in time, you might lose data, because any files that were already reaped are discarded, and the originals might no longer exist on cnimr (e.g., the p-file numbers have rolled around).
+
+If you need to re-reap something 
