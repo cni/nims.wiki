@@ -18,6 +18,13 @@ To rerun a job when you have the job id:
     Job.query.filter(Job.id==6059).first().needs_rerun=True
     transaction.commit()
 
+To Rerun all failed jobs:
+
+    for j in Job.query.filter(Job.status=='failed').all():
+        j.needs_rerun = True
+    transaction.commit()
+
+
 Or if you have the epoch id, you can use that:
 
     Job.query.join(Epoch).filter(Epoch.id==6059).first().needs_rerun=True
