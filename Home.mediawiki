@@ -1,8 +1,8 @@
-NIMS is still under active development, but we have released a stable version that was deployed at the CNI. Core parts of NIMS have been in use at the CNI for some time as part of an older version ("NIMS lite"). 
+NIMS is still under active development, but we have released a stable version that has been deployed at the CNI for almost a year now. Core parts of NIMS have been in use at the CNI for several years as part of an older version ("NIMS lite"). The system has captured, organized, and archived many terabytes of data, comprised of hundreds of millions of MR images. 
 
-Here are a few screen shots:
+You can see the data browsing features of NIMS in action with several public-domain datasets: http://cni.stanford.edu/nims/pub/browse
 
-[[media/nims_ss1.png|alt=Screen shot of the NIMS browse page.]]
+Here are a few screen shots of the data management features of NIMS:
 
 [[media/nims_ss2.png|alt=Screen shot of the NIMS group management page.]]
 
