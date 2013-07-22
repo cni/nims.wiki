@@ -36,6 +36,10 @@ To create a user:
     Group.query.filter_by(gid=u'users').first().users.append(u)
     transaction.commit()
 
+To create a new research group:
+    ResearchGroup(gid=u'sunetid_of_pi')
+    transaction.commit()
+
 ## Re-reaping files
 To have files re-reaped, the easiest thing to do is to:
 * stop the reaper:
