@@ -37,6 +37,7 @@ To create a user:
     transaction.commit()
 
 To create a new research group:
+
     ResearchGroup(gid=u'sunetid_of_pi')
     transaction.commit()
 
