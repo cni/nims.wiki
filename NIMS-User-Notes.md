@@ -41,6 +41,20 @@ To create a new research group:
     ResearchGroup(gid=u'sunetid_of_pi')
     transaction.commit()
 
+Doing something to a bunch of datasets:
+
+    import os
+    from nimsdata import nimsraw
+    epochs = Epoch.query.filter(Epoch.psd==u'muxarcepi').all()
+    dacq_ctrl = []
+    for e in epochs:
+        pd = e.primary_dataset
+        fn = [f for f in pd.filenames if not f.startswith('_')][0]
+        if pd.filetype == nimsraw.NIMSPFile.filetype:
+            pf = nimsraw.NIMSPFile(os.path.join('/_nimsfs', pd.relpath, fn))
+            dacq_ctrl.append(pf._hdr.rec.dacq_ctrl)
+    print(dacq_ctrl)
+
 ## Re-reaping files
 To have files re-reaped, the easiest thing to do is to:
 * stop the reaper:
