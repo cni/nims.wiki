@@ -55,6 +55,14 @@ Doing something to a bunch of datasets:
             dacq_ctrl.append(pf._hdr.rec.dacq_ctrl)
     print(dacq_ctrl)
 
+    import nibabel as nb
+    epochs=Epoch.query.filter(Epoch.psd.endswith(u'epi')).all()
+    for e in epochs:
+        n = ([None]+[d for d in e.datasets if d.filetype==u'nifti'])[-1]
+        if n!=None:
+            nf = nb.load(os.path.join('/_nimsfs', n.relpath, n.filenames[0]))
+            print((e.session.experiment, e.session.exam, e.series, int(nf.get_header()['slice_code'])))
+
 ## Re-reaping files
 To have files re-reaped, the easiest thing to do is to:
 * stop the reaper:
