@@ -1,0 +1,1 @@
+This will be a place where we can put the final results of our discussions on sharing and collections. 
