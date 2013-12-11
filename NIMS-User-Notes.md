@@ -30,6 +30,14 @@ Or if you have the epoch id, you can use that:
     Job.query.join(Epoch).filter(Epoch.id==6059).first().needs_rerun=True
     transaction.commit()
 
+Rerun all jobs from a session that match a description:
+
+    session = Session.query.filter(Session.id==64785).first()
+    epochs = [e.id for e in session.epochs if e.description=='BOLD_mux_scan']
+    for e in epochs:
+        Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
+    transaction.commit()
+
 To create a user:
 
     u = model.User.by_uid(uid=u'newuserID', create=True)
