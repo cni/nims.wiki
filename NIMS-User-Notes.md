@@ -32,8 +32,8 @@ Or if you have the epoch id, you can use that:
 
 Rerun all jobs from a session that match a description:
 
-    session = Session.query.filter(Session.id==64785).first()
-    epochs = [e.id for e in session.epochs if e.description=='BOLD_mux_scan']
+    session = Session.query.filter(Session.exam==5001).first() # or Session.id=nnnn
+    epochs = [e.id for e in session.epochs if e.description=='BOLD_mux_scan'] # or scan_type=='fieldmap'
     for e in epochs:
         Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
     transaction.commit()
