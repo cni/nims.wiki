@@ -24,6 +24,11 @@ To Rerun all failed jobs:
         j.needs_rerun = True
     transaction.commit()
 
+To clear all failed jobs:
+
+    for j in Job.query.filter(Job.status=='failed').all():
+        j.status = u'abandoned'
+    transaction.commit()
 
 Or if you have the epoch id, you can use that:
 
@@ -34,6 +39,14 @@ Rerun all jobs from a session that match a description:
 
     session = Session.query.filter(Session.exam==5001).first() # or Session.id=nnnn
     epochs = [e.id for e in session.epochs if e.description=='BOLD_mux_scan'] # or scan_type=='fieldmap'
+    for e in epochs:
+        Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
+    transaction.commit()
+
+All sessions in an experiment:
+
+    ex = Experiment.get(61342)
+    epochs = [e.id for e in s.epochs if e.description==u'BOLD_mux_scan' for s in sub.sessions for sub in ex.subjects]
     for e in epochs:
         Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
     transaction.commit()
