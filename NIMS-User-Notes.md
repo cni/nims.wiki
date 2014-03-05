@@ -45,8 +45,7 @@ Rerun all jobs from a session that match a description:
 
 All sessions in an experiment:
 
-    ex = Experiment.get(61342)
-    epochs = [e.id for e in s.epochs if e.description==u'BOLD_mux_scan' for s in sub.sessions for sub in ex.subjects]
+    epochs=[e.id for e in Epoch.query.join(Session,Epoch.session).join(Subject,Session.subject).join(Experiment,Subject.experiment).filter((Experiment.id==61342)|(Experiment.id==63466)).filter(Epoch.description==u'BOLD_mux_scan').all()]
     for e in epochs:
         Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
     transaction.commit()
