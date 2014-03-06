@@ -5,6 +5,12 @@ Mux recons require the cni/ge code from github and a recent version of octave (>
     sudo apt-get update
     sudo apt-get install octave
 
+PIL sucks. To fix it, toss it out and install PILLOW instead (ensuring you have the deps installed first):
+
+    pip uninstall PIL
+    apt-get install libjpeg-dev libfreetype6-dev zlib1g-dev libpng12-dev
+    pip install -I PILLOW
+
 ## Manipulating the DB by hand
 First, get into a paster shell:
 
