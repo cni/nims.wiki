@@ -1,3 +1,10 @@
+## Set-up
+Mux recons require the cni/ge code from github and a recent version of octave (>=3.6.4). To install the most recent octave on older Ubuntu systems, use this PPA:
+
+    sudo apt-add-repository ppa:octave/stable
+    sudo apt-get update
+    sudo apt-get install octave
+
 ## Manipulating the DB by hand
 First, get into a paster shell:
 
