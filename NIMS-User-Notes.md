@@ -1,5 +1,5 @@
 ## Set-up
-Mux recons require the cni/ge code from github and a recent version of octave (>=3.6.4). To install the most recent octave on older Ubuntu systems, use this PPA:
+Mux recons require the cni/ge code from github and a recent version of octave (>=3.6.4). To install the most recent octave on older Ubuntu systems, use [this PPA](http://wiki.octave.org/Debian):
 
     sudo apt-add-repository ppa:octave/stable
     sudo apt-get update
