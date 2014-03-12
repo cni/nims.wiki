@@ -63,6 +63,16 @@ All sessions in an experiment:
         Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
     transaction.commit()
 
+Redo qa for a bunch of exams:
+
+    exams = [1676,1734,1794]
+    epochs = []
+    for ex in exams:
+        epochs.extend([e.id for e in Epoch.query.join(Session,Epoch.session).filter(Session.exam==ex).filter(Epoch.scan_type==u'functional').all()])
+    for e in epochs:
+        Epoch.get(e).qa_status = u'rerun'
+    transaction.commit()
+
 To create a user:
 
     u = model.User.by_uid(uid=u'newuserID', create=True)
