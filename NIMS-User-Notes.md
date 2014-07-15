@@ -84,6 +84,11 @@ To create a new research group:
     ResearchGroup(gid=u'sunetid_of_pi')
     transaction.commit()
 
+Add a new super-user:
+
+    Group.get_by(gid=u'superusers').users.append(User.by_uid(uid=u'SUNETID_OF_USER'))
+    transaction.commit()
+
 Doing something to a bunch of datasets:
 
     import os
