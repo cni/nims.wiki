@@ -33,14 +33,12 @@ To rerun a job when you have the job id:
 
 To Rerun all failed jobs:
 
-    for j in Job.query.filter(Job.status=='failed').all():
-        j.needs_rerun = True
+    for j in Job.query.filter(Job.status=='failed').all(): j.needs_rerun = True
     transaction.commit()
 
 To clear all failed jobs:
 
-    for j in Job.query.filter(Job.status=='failed').all():
-        j.status = u'abandoned'
+    for j in Job.query.filter(Job.status=='failed').all(): j.status = u'abandoned'
     transaction.commit()
 
 Or if you have the epoch id, you can use that:
@@ -52,25 +50,21 @@ Rerun all jobs from a session that match a description:
 
     session = Session.query.filter(Session.exam==5001).first() # or Session.id=nnnn
     epochs = [e.id for e in session.epochs if e.description=='BOLD_mux_scan'] # or scan_type=='fieldmap'
-    for e in epochs:
-        Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
+    for e in epochs: Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
     transaction.commit()
 
 All sessions in an experiment:
 
     epochs=[e.id for e in Epoch.query.join(Session,Epoch.session).join(Subject,Session.subject).join(Experiment,Subject.experiment).filter((Experiment.id==61342)|(Experiment.id==63466)).filter(Epoch.description==u'BOLD_mux_scan').all()]
-    for e in epochs:
-        Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
+    for e in epochs: Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
     transaction.commit()
 
 Redo qa for a bunch of exams:
 
     exams = [1676,1734,1794]
     epochs = []
-    for ex in exams:
-        epochs.extend([e.id for e in Epoch.query.join(Session,Epoch.session).filter(Session.exam==ex).filter(Epoch.scan_type==u'functional').all()])
-    for e in epochs:
-        Epoch.get(e).qa_status = u'rerun'
+    for ex in exams: epochs.extend([e.id for e in Epoch.query.join(Session,Epoch.session).filter(Session.exam==ex).filter(Epoch.scan_type==u'functional').all()])
+    for e in epochs: Epoch.get(e).qa_status = u'rerun'
     transaction.commit()
 
 To create a user:
