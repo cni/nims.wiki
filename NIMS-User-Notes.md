@@ -59,6 +59,23 @@ All sessions in an experiment:
     for e in epochs: Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
     transaction.commit()
 
+join(Dataset,Epoch.primary_dataset).
+
+epochs=[e.id for e in Epoch.query.join(Session,Epoch.session).join(Subject,Session.subject).join(Experiment,Subject.experiment).filter(Experiment.id==183).filter(Epoch.description.startswith(u'PROBE')).all()]
+for eid in epochs:
+    e = Epoch.get(eid)
+    pfds = [d for d in e.datasets if d.filetype==u'pfile']
+    pds = [d for d in e.datasets if d.kind==u'primary']
+    if pfds and pfds[0].kind != u'primary':
+        print('fixing epoch ' + str(e))
+        e.primary_dataset.kind = u'secondary'
+        pfds[0].kind = u'primary'
+    transaction.commit()
+
+for eid in epochs: 
+    Job.query.join(Epoch).filter(Epoch.id==eid).first().needs_rerun=True
+    transaction.commit()
+
 Redo qa for a bunch of exams:
 
     exams = [1676,1734,1794]
