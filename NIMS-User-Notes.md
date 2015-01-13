@@ -17,6 +17,12 @@ First, get into a paster shell:
     . ~/tg2/bin/activate
     paster shell production.ini
 
+To fix issues with ipython in virtual envs:
+
+    python
+    >>> from IPython import embed
+    >>> embed()
+
 In the shell, start with a couple of imports:
 
     from nimsgears.model import *
