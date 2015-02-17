@@ -61,28 +61,27 @@ Rerun all jobs from a session that match a description:
 
 All sessions in an experiment:
 
-    epochs=[e.id for e in Epoch.query
-    .join(Session,Epoch.session).join(Subject,Session.subject).join(Experiment,Subject.experiment)
+    epochs=[e.id for e in Epoch.query.join(Session,Epoch.session).join(Subject,Session.subject).join(Experiment,Subject.experiment)
     .filter(Experiment.id==56894).all() if 'mux3' in e.description]
     for e in epochs: Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
     transaction.commit()
 
-join(Dataset,Epoch.primary_dataset).
+Or:
 
-epochs=[e.id for e in Epoch.query.join(Session,Epoch.session).join(Subject,Session.subject).join(Experiment,Subject.experiment).filter(Experiment.id==183).filter(Epoch.description.startswith(u'PROBE')).all()]
-for eid in epochs:
-    e = Epoch.get(eid)
-    pfds = [d for d in e.datasets if d.filetype==u'pfile']
-    pds = [d for d in e.datasets if d.kind==u'primary']
-    if pfds and pfds[0].kind != u'primary':
-        print('fixing epoch ' + str(e))
-        e.primary_dataset.kind = u'secondary'
-        pfds[0].kind = u'primary'
-    transaction.commit()
+    epochs=[e.id for e in Epoch.query.join(Session,Epoch.session).join(Subject,Session.subject).join(Experiment,Subject.experiment).filter(Experiment.id==183).filter(Epoch.description.startswith(u'PROBE')).all()]
+    for eid in epochs:
+        e = Epoch.get(eid)
+        pfds = [d for d in e.datasets if d.filetype==u'pfile']
+        pds = [d for d in e.datasets if d.kind==u'primary']
+        if pfds and pfds[0].kind != u'primary':
+            print('fixing epoch ' + str(e))
+            e.primary_dataset.kind = u'secondary'
+            pfds[0].kind = u'primary'
+        transaction.commit()
 
-for eid in epochs: 
-    Job.query.join(Epoch).filter(Epoch.id==eid).first().needs_rerun=True
-    transaction.commit()
+    for eid in epochs: 
+        Job.query.join(Epoch).filter(Epoch.id==eid).first().needs_rerun=True
+        transaction.commit()
 
 Redo qa for a bunch of exams:
 
@@ -103,6 +102,11 @@ To create a new research group:
     ResearchGroup(gid=u'sunetid_of_pi')
     transaction.commit()
 
+To quickly add new users:
+
+    users = ['sunetid1','sunetid2',...]
+    ResearchGroup.get_by(gid=u'GROUPNAME').members=[model.User.by_uid(uid=uid.decode(), create=True) for uid in users]
+    
 Add a new super-user:
 
     Group.get_by(gid=u'superusers').users.append(User.by_uid(uid=u'SUNETID_OF_USER'))
