@@ -106,6 +106,14 @@ To quickly add new users:
 
     users = ['sunetid1','sunetid2',...]
     ResearchGroup.get_by(gid=u'GROUPNAME').members=[model.User.by_uid(uid=uid.decode(), create=True) for uid in users]
+
+To quickly add new research groups:
+
+    pis = ['sunetid1','sunetid2',...]
+    for pi in pis:
+    ResearchGroup(gid=u'sunetid_of_pi')
+    ResearchGroup.get_by(gid=u'GROUPNAME').members=[model.User.by_uid(uid=uid.decode(), create=True) for uid in users]
+
     
 Add a new super-user:
 
