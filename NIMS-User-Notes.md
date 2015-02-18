@@ -109,11 +109,12 @@ To quickly add new users:
 
 To quickly add new research groups:
 
-    pis = ['sunetid1','sunetid2',...]
-    for pi in pis:
-    ResearchGroup(gid=u'sunetid_of_pi')
-    ResearchGroup.get_by(gid=u'GROUPNAME').members=[model.User.by_uid(uid=uid.decode(), create=True) for uid in users]
-
+    pis = ['gregz','gold','herfkens','aiagaru','mvasa','iang','shreyasv','biswals','glover','spielman']
+    for pi in pis: 
+        u = model.User.by_uid(uid=pi.decode(), create=True)
+        rg = ResearchGroup(gid=pi.decode());
+        rg.pis = [u]
+        transaction.commit()
     
 Add a new super-user:
 
