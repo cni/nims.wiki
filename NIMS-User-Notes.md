@@ -93,7 +93,7 @@ Redo qa for a bunch of exams:
 
 To create a user:
 
-    u = model.User.by_uid(uid=u'newuserID', create=True)
+    u = User.by_uid(uid=u'newuserID', create=True)
     Group.query.filter_by(gid=u'users').first().users.append(u)
     transaction.commit()
 
@@ -105,13 +105,14 @@ To create a new research group:
 To quickly add new users:
 
     users = ['sunetid1','sunetid2',...]
-    ResearchGroup.get_by(gid=u'GROUPNAME').members=[model.User.by_uid(uid=uid.decode(), create=True) for uid in users]
+    ResearchGroup.get_by(gid=u'GROUPNAME').members=[User.by_uid(uid=uid.decode(), create=True) for uid in users]
 
 To quickly add new research groups:
 
     pis = ['gregz','gold','herfkens','aiagaru','mvasa','iang','shreyasv','biswals','glover','spielman']
     for pi in pis: 
-        u = model.User.by_uid(uid=pi.decode(), create=True)
+        try: u = User.by_uid(uid=pi.decode(), create=True)
+        except: pass
         rg = ResearchGroup(gid=pi.decode());
         rg.pis = [u]
         transaction.commit()
