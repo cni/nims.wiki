@@ -155,3 +155,6 @@ To have files re-reaped, the easiest thing to do is to:
 Note that if you do this too far back in time, you might lose data, because any files that were already reaped are discarded, and the originals might no longer exist on cnimr (e.g., the p-file numbers have rolled around).
 
 If you need to re-reap something older, or you want to be more selective, you can copy the new files into place by hand, update the dataset file list, and recompute the directory hash. (TODO: Need notes!)
+
+## Manual recons
+New nimsdata calling convention: ./nimsdata/nimsdata.py -p pfile -w nifti --parser_kwarg 'num_jobs=17' /path/to/pfile.tgz /out/base/name
