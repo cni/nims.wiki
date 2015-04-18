@@ -167,12 +167,12 @@ New nimsdata calling convention: ./nimsdata/nimsdata.py -p pfile -w nifti --pars
 5. predator (nims): restart the processes in the tmux session (e.g., tmux attach, ...)
 6. predator (root): stop nfs with service nfs-kernel-server stop
 7. predator (nims): unmount and remount nimsfs with:
+
     fusermount -u /nimsfs
     fusermount -u /nimsfs_god
     . ~/tg2env/bin/activate
     ./nimsutil/nimsfs.py -rg /net/cnifs/nims/ /nimsfs_god
     ./nimsutil/nimsfs.py -r /net/cnifs/nims/ /nimsfs
-8. predator (root): start nfs with nfs-kernel-server start
 
-    ./
+8. predator (root): start nfs with nfs-kernel-server start
 
