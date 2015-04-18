@@ -178,8 +178,8 @@ predator (nims): unmount and remount nimsfs with
      fusermount -u /nimsfs
      fusermount -u /nimsfs_god
      . ~/tg2env/bin/activate
-     ./nimsutil/nimsfs.py -rg /net/cnifs/nims/ /nimsfs_god
-     ./nimsutil/nimsfs.py -r /net/cnifs/nims/ /nimsfs
+     ./nimsutil/nimsfs.py -rg /net/cnifs/cnifs/nims/ /nimsfs_god
+     ./nimsutil/nimsfs.py -r /net/cnifs/cnifs/nims/ /nimsfs
 
-predator (root): start nfs with `nfs-kernel-server start`
+predator (root): start nfs with `service nfs-kernel-server start`
 
