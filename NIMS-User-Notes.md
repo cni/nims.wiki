@@ -158,3 +158,21 @@ If you need to re-reap something older, or you want to be more selective, you ca
 
 ## Manual recons
 New nimsdata calling convention: ./nimsdata/nimsdata.py -p pfile -w nifti --parser_kwarg 'num_jobs=17' /path/to/pfile.tgz /out/base/name
+
+## Restarting everything
+1. cnifs (root): restart the db with /usr/local/etc/rc.d/postgresql restart
+2. cni (root): restart the web server with service apache2 restart
+3. cni (nims): restart the processes in the tmux session (e.g., tmux attach, ...)
+4. reaper (nims): restart the processes in the tmux session (e.g., tmux attach, ...)
+5. predator (nims): restart the processes in the tmux session (e.g., tmux attach, ...)
+6. predator (root): stop nfs with service nfs-kernel-server stop
+7. predator (nims): unmount and remount nimsfs with:
+    fusermount -u /nimsfs
+    fusermount -u /nimsfs_god
+    . ~/tg2env/bin/activate
+    ./nimsutil/nimsfs.py -rg /net/cnifs/nims/ /nimsfs_god
+    ./nimsutil/nimsfs.py -r /net/cnifs/nims/ /nimsfs
+8. predator (root): start nfs with nfs-kernel-server start
+
+    ./
+
