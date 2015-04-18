@@ -161,19 +161,19 @@ New nimsdata calling convention: ./nimsdata/nimsdata.py -p pfile -w nifti --pars
 
 ## Restarting everything
 
-cnifs (root): restart the db with `/usr/local/etc/rc.d/postgresql restart`
+1. cnifs (root): restart the db with `/usr/local/etc/rc.d/postgresql restart`
 
-cni (root): restart the web server with `service apache2 restart`
+2. cni (root): restart the web server with `service apache2 restart`
 
-cni (nims): restart the processes in the tmux session (e.g., `tmux attach`, ...)
+3. cni (nims): restart the processes in the tmux session (e.g., `tmux attach`, ...)
 
-reaper (nims): restart the processes in the tmux session (e.g., `tmux attach`, ...)
+4. reaper (nims): restart the processes in the tmux session (e.g., `tmux attach`, ...)
 
-predator (nims): restart the processes in the tmux session (e.g., `tmux attach`, ...)
+5. predator (nims): restart the processes in the tmux session (e.g., `tmux attach`, ...)
 
-predator (root): stop nfs with `service nfs-kernel-server stop`
+6. predator (root): stop nfs with `service nfs-kernel-server stop`
 
-predator (nims): unmount and remount nimsfs with
+7. predator (nims): unmount and remount nimsfs with
 
      fusermount -u /nimsfs
      fusermount -u /nimsfs_god
