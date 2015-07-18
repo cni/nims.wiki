@@ -122,6 +122,27 @@ Add a new super-user:
     Group.get_by(gid=u'superusers').users.append(User.by_uid(uid=u'SUNETID_OF_USER'))
     transaction.commit()
 
+Creating jobs:
+
+    import nimsutil
+    import os
+    
+    nims_path = '/net/cnifs/cnifs/nims/'
+    for eid in epochs:
+        dc = Epoch.get(eid)
+        new_digest = nimsutil.redigest(os.path.join(nims_path, dc.primary_dataset.relpath))
+        if dc.primary_dataset.digest != new_digest:
+            dc.primary_dataset.digest = new_digest
+            job = Job.query.filter_by(data_container=dc).filter_by(task=u'find&proc').first()
+            if not job:
+                job = Job(data_container=dc, task=u'find&proc', status=u'pending', activity=u'pending')
+                print('Created job for epoch %d' % eid)
+            elif job.status != u'pending' and not job.needs_rerun:
+                job.needs_rerun = True
+                print('Marked job for epoch %d for restart' % eid)
+        dc.scheduling = False
+        transaction.commit()
+
 Doing something to a bunch of datasets:
 
     import os
@@ -182,4 +203,3 @@ predator (nims): unmount and remount nimsfs with
      ./nimsutil/nimsfs.py -r /net/cnifs/cnifs/nims/ /nimsfs
 
 predator (root): start nfs with `service nfs-kernel-server start`
-
