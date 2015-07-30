@@ -203,3 +203,5 @@ predator (nims): unmount and remount nimsfs with
      ./nimsutil/nimsfs.py -r /net/cnifs/cnifs/nims/ /nimsfs
 
 predator (root): start nfs with `service nfs-kernel-server start`
+
+Note: if you have trouble unmounting nimsfs, try 'umount -l /nimsfs'.
