@@ -186,6 +186,12 @@ cnifs (root): restart the db with `/usr/local/etc/rc.d/postgresql restart`
 cni (root): restart the web server with `service apache2 restart`
 
 cni (nims): restart the processes in the tmux session (e.g., `tmux attach`, ...)
+PYTHONPATH=. nimsproc/sorter.py -l debug -p /scratch/cni/unsortable postgresql://nims:nims@cnifs.stanford.edu:5432/nims /scratch/cni/upload /cnifs/nims
+PYTHONPATH=. nimsproc/scheduler.py postgresql://nims:nims@cnifs.stanford.edu:5432/nims /cnifs/nims
+PYTHONPATH=. nimsproc/sorter.py -p /scratch/lucas/unsortable postgresql://nims:nims@cnifs.stanford.edu:5432/lucas /scratch/lucas/upload/ /cnifs/nims/lucas-nims/
+PYTHONPATH=. nimsproc/scheduler.py postgresql://nims:nims@cnifs.stanford.edu:5432/lucas /cnifs/nims/lucas-nims/
+PYTHONPATH=. nimsproc/processor.py -j4 -t /scratch/lucas/tmp -e "~Epoch.psd.contains(u'mux')" postgresql://nims:nims@cnifs.stanford.edu:5432/lucas /cnifs/nims/lucas-nims /cnifs/nims/lucas-physio
+
 
 reaper (nims): restart the processes in the tmux session (e.g., `tmux attach`, ...)
 
