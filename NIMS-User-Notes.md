@@ -58,6 +58,12 @@ Rerun all jobs from a session that match a description:
     epochs = [e.id for e in Session.get(sid).epochs if 'mux' in e.description]
     for e in epochs: Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True; transaction.commit()
 
+If you have a list of exam numbers:
+    exams = [1,2,3,4]
+    epochs = [e.id for s in [Session.query.filter(Session.exam==ex).first().epochs for ex in exams] for e in s if e.psd==u'cni_epi']
+    for e in epochs: Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
+    transaction.commit()
+
 All sessions in an experiment:
 
     epochs=[e.id for e in Epoch.query.join(Session,Epoch.session).join(Subject,Session.subject).join(Experiment,Subject.experiment)
