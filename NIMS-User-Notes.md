@@ -171,6 +171,25 @@ Doing something to a bunch of datasets:
             nf = nb.load(os.path.join('/_nimsfs', n.relpath, n.filenames[0]))
             print((e.session.experiment, e.session.exam, e.series, int(nf.get_header()['slice_code'])))
 
+Fixing a p-file tarball that's missing a ref scan:
+
+    dsg_id = 514215
+    dsb_ids = [514214,]
+
+    dsg = Dataset.get(dsgid)
+    good_filepath = os.path.join('/net/cnifs/cnifs/nims/',dsg.relpath,dsg.filenames[0])
+    print('tar -xzf ' + good_filepath)
+    good_ref = os.path.splitext(dsg.filenames[0])[0] + '/P*_refscan.7')
+
+    for dsbid in dsb_ids:
+        dsb = Dataset.get(dsbid)
+        bad_filepath = os.path.join('/net/cnifs/cnifs/nims/',dsb.relpath,dsb.filenames[0])
+        print('tar -xzf ' + bad_filepath)
+        p = os.path.splitext(dsb.filenames[0])[0]
+        print('cp ' + good_ref + ' ' + p + 'P') 
+        print('tar -czf ' + p + '.tgz ' + p + '/METADATA.json ' + p + '/DIGEST.txt ' + p +'/P*')
+        print('mv ' + p + '.tgz ' + bad_filepath)
+
 ## Re-reaping files
 To have files re-reaped, the easiest thing to do is to:
 * stop the reaper:
