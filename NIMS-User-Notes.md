@@ -176,10 +176,10 @@ Fixing a p-file tarball that's missing a ref scan:
     dsg_id = 514215
     dsb_ids = [514214,]
 
-    dsg = Dataset.get(dsgid)
+    dsg = Dataset.get(dsg_id)
     good_filepath = os.path.join('/net/cnifs/cnifs/nims/',dsg.relpath,dsg.filenames[0])
     print('tar -xzf ' + good_filepath)
-    good_ref = os.path.splitext(dsg.filenames[0])[0] + '/P*_refscan.7')
+    good_ref = os.path.splitext(dsg.filenames[0])[0] + '/P*_refscan.7'
 
     for dsbid in dsb_ids:
         dsb = Dataset.get(dsbid)
