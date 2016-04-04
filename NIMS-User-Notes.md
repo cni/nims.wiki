@@ -190,6 +190,12 @@ Fixing a p-file tarball that's missing a ref scan:
         print('tar -czf ' + p + '.tgz ' + p + '/METADATA.json ' + p + '/DIGEST.txt ' + p +'/P*')
         print('mv ' + p + '.tgz ' + bad_filepath)
 
+Un-associating a pair of subject/session so two sessions that were assigned the same subject (and thus must have the same subject code) can have unique codes:
+
+    sess = Session.get(175920)
+    sess.subject = sess.subject.clone(sess.experiment)
+    transaction.commit()
+
 ## Re-reaping files
 To have files re-reaped, the easiest thing to do is to:
 * stop the reaper:
