@@ -192,7 +192,8 @@ Fixing a p-file tarball that's missing a ref scan:
 
 Un-associating a pair of subject/session so two sessions that were assigned the same subject (and thus must have the same subject code) can have unique codes:
 
-    sess = Session.get(175920)
+    #sess = Session.get(175920)
+    sess = Session.query.filter(Session.exam==12604).first()
     sess.subject = sess.subject.clone(sess.experiment)
     transaction.commit()
 
