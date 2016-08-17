@@ -171,7 +171,15 @@ Doing something to a bunch of datasets:
             nf = nb.load(os.path.join('/_nimsfs', n.relpath, n.filenames[0]))
             print((e.session.experiment, e.session.exam, e.series, int(nf.get_header()['slice_code'])))
 
-Fixing a p-file tarball that's missing a ref scan:
+Get p-file datasets from a list of epoch ids:
+
+    epochs = [190571,192493,192496,192688,192690,193264,195958,195852,195854,195856,190726,190730,190578]
+    #dsids = [d.id for d in Epoch.get(e).datasets if d.filetype==u'pfile' for e in epochs]
+    for eid in epochs:
+        epoch = Epoch.get(eid)
+        good_epochs = [e.id for e in epoch.session.epochs if e.id not in epochs and e.num_bands==epoch.num_bands and e.num_slices==epoch.num_slices and e.phase_encode_undersample==epoch.phase_encode_undersample and (('pe1' in e.description and 'pe1' in epoch.description) or ('pe1' not in e.description and 'pe1' not in epoch.description))]
+
+Fixing a p-file tarball that's missing a ref scan (see also fix_refscan.py in nims/scripts)
 
     dsg_id = 514215
     dsb_ids = [514214,]
