@@ -69,7 +69,9 @@ All sessions in an experiment:
 
     epochs=[e.id for e in Epoch.query.join(Session,Epoch.session).join(Subject,Session.subject).join(Experiment,Subject.experiment)
     .filter(Experiment.id==56894).all() if 'mux3' in e.description]
-    for e in epochs: Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
+    l = [len(Epoch.get(e).datasets) for e in epochs]
+    redo = [epochs[i] for i in range(len(epochs)) if l[i]==1]
+    for e in redo: Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
     transaction.commit()
 
 Or:
