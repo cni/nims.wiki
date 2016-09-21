@@ -67,10 +67,10 @@ If you have a list of exam numbers:
 
 All sessions in an experiment:
 
-    epochs=[e.id for e in Epoch.query.join(Session,Epoch.session).join(Subject,Session.subject).join(Experiment,Subject.experiment)
-    .filter(Experiment.id==56894).all() if 'mux3' in e.description]
-    l = [len(Epoch.get(e).datasets) for e in epochs]
-    redo = [epochs[i] for i in range(len(epochs)) if l[i]==1]
+    exp = 183706
+    epochs=[e.id for e in Epoch.query.join(Session,Epoch.session).join(Subject,Session.subject).join(Experiment,Subject.experiment).filter(Experiment.id==exp).all() if 'mux3' in e.description]
+    redo = [e for e in epochs if len(Epoch.get(e).datasets)<2]
+    ' '.join([str(r) for r in redo])
     for e in redo: Job.query.join(Epoch).filter(Epoch.id==e).first().needs_rerun=True
     transaction.commit()
 
@@ -206,6 +206,12 @@ Un-associating a pair of subject/session so two sessions that were assigned the 
     sess = Session.query.filter(Session.exam==12604).first()
     sess.subject = sess.subject.clone(sess.experiment)
     transaction.commit()
+
+Get all subjects:
+    
+    rg=ResearchGroup.query.filter(ResearchGroup.gid==u'cni').first()
+    year_ago = datetime.date.today()-datetime.timedelta(days=365)
+    subjects=[(s.firstname.lower(),s.lastname.lower()) for ex in rg.experiments for s in ex.subjects if s.sessions[-1].timestamp>year_ago]
 
 ## Re-reaping files
 To have files re-reaped, the easiest thing to do is to:
