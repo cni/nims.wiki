@@ -1,4 +1,4 @@
-cnifs (root): restart the db with
+cni (root): restart the db with
 
     /usr/local/etc/rc.d/postgresql restart
 
