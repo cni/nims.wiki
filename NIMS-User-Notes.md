@@ -202,9 +202,13 @@ Fixing a p-file tarball that's missing a ref scan (see also fix_refscan.py in ni
 
 Un-associating a pair of subject/session so two sessions that were assigned the same subject (and thus must have the same subject code) can have unique codes:
 
-    #sess = Session.get(175920)
     sess = Session.query.filter(Session.exam==12604).first()
     sess.subject = sess.subject.clone(sess.experiment)
+    transaction.commit()
+
+And if you want to change the code for that subject:
+
+    Session.query.filter(Session.exam==12604).first().subject.code = u'new_code'
     transaction.commit()
 
 Get all subjects:
