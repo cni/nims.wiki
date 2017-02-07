@@ -181,6 +181,18 @@ Get p-file datasets from a list of epoch ids:
         epoch = Epoch.get(eid)
         good_epochs = [e.id for e in epoch.session.epochs if e.id not in epochs and e.num_bands==epoch.num_bands and e.num_slices==epoch.num_slices and e.phase_encode_undersample==epoch.phase_encode_undersample and (('pe1' in e.description and 'pe1' in epoch.description) or ('pe1' not in e.description and 'pe1' not in epoch.description))]
 
+Get epoch id's from a list of exam, series, acqs:
+
+esas = {13994:(19, 28, 31), 14229: (34, 13, 25), 14257: (7, 13, 19, 28)}
+
+    epoch_ids = []
+    for ex,se_list in esas.iteritems():
+        for se in se_list:
+            epoch = Epoch.query.join(Session, Epoch.session).filter(Session.exam==ex, Epoch.series==se).all()
+            e = epoch[-1]
+            print((e.name,e.id))
+            epoch_ids.append(e.id)
+
 Fixing a p-file tarball that's missing a ref scan (see also fix_refscan.py in nims/scripts)
 
     dsg_id = 514215
