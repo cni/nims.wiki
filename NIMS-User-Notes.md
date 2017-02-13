@@ -240,15 +240,21 @@ Deleting epochs:
                  .filter(Experiment.name==u'sgagnon')
                  .filter(Epoch.description==u'3D_Saved_State_AutoSave').all()]
     
+    print('The following epochs will be permanently DELETED:')
     for eid in epoch_ids:
-        epoch = Epoch.get(eid)
-        for did in [d.id for d in epoch.datasets]:
-            dataset = Dataset.get(did)
-            rmtree(path.join(data_path, dataset.relpath))
-            dataset.delete()
+        e = Epoch.get(eid)
+        print('  %s in %s owned by %s' % (e.description, e.session.experiment.name, e.session.experiment.owner.gid))
+
+    for eid in epoch_ids:
+        e = Epoch.get(eid)
+        print('Deleting %s in %s...' % (e.description,e.session.name))
+        for did in [d.id for d in e.datasets]:
+            d = Dataset.get(did)
+            rmtree(path.join(data_path, d.relpath))
+            d.delete()
             transaction.commit()
-        epoch = Epoch.get(eid)
-        epoch.delete()
+        e = Epoch.get(eid)
+        e.delete()
         transaction.commit()
             
 
