@@ -229,6 +229,29 @@ Get all subjects:
     year_ago = datetime.date.today()-datetime.timedelta(days=365)
     subjects=[(s.firstname.lower(),s.lastname.lower()) for ex in rg.experiments for s in ex.subjects if s.sessions[-1].timestamp>year_ago]
 
+Deleting epochs:
+
+    from shutil import rmtree
+    from os import path
+    data_path = '/net/nimsfs/mnt/nimsfs/nims/'
+    epoch_ids = [e.id for e in Epoch.query.join(Session,Epoch.session)
+                 .join(Subject,Session.subject)
+                 .join(Experiment,Subject.experiment)
+                 .filter(Experiment.name==u'sgagnon')
+                 .filter(Epoch.description==u'3D_Saved_State_AutoSave').all()]
+    
+    for eid in epoch_ids:
+        epoch = Epoch.get(eid)
+        for did in [d.id for d in epoch.datasets]:
+            dataset = Dataset.get(did)
+            rmtree(path.join(data_path, dataset.relpath))
+            dataset.delete()
+            transaction.commit()
+        epoch = Epoch.get(eid)
+        epoch.delete()
+        transaction.commit()
+            
+
 ## Re-reaping files
 To have files re-reaped, the easiest thing to do is to:
 * stop the reaper:
