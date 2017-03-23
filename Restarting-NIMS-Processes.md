@@ -1,6 +1,6 @@
 cni (root): restart the db with
 
-    /usr/local/etc/rc.d/postgresql restart
+    service postgresql restart
 
 cni (root): restart the web server with 
 
