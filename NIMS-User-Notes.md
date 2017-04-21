@@ -135,7 +135,7 @@ Creating jobs:
     import nimsutil
     import os
     
-    nims_path = '/net/cnifs/cnifs/nims/'
+    nims_path = '/net/nimsfs/mnt/nimsfs/nims/'
     for eid in epochs:
         dc = Epoch.get(eid)
         new_digest = nimsutil.redigest(os.path.join(nims_path, dc.primary_dataset.relpath))
