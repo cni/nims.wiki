@@ -111,6 +111,7 @@ To create a new research group:
     transaction.commit()
 
 To add PI to a research group:
+
     ResearchGroup.get_by(gid=u'sunetid_of_pi').pis = [User.by_uid(uid=u'sunetid_of_pi')]
     transaction.commit()
 
